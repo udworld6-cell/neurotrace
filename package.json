@@ -1,0 +1,13 @@
+{
+  "name": "neurotrace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NeuroTrace: offline browser app that measures working memory, Stroop interference and forgetting, then builds a 7-day spaced revision plan.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "train": "python3 ml/train.py",
+    "serve": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}

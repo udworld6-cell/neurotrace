@@ -1,0 +1,28 @@
+{
+  "name": "NeuroTrace — memory tests and spaced revision plan",
+  "short_name": "NeuroTrace",
+  "description": "Free, offline browser app. Three short memory and attention tests, a small on-device model, and a 7-day spaced revision plan.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f7f9",
+  "theme_color": "#0f766e",
+  "lang": "en",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

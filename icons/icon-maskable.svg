@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NeuroTrace">
+  <rect width="512" height="512" fill="#0f766e"/>
+  <path d="M117 158 C 200 160, 225 340, 318 345 S 375 352 395 352" fill="none" stroke="#5eead4" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="317" cy="344" r="30" fill="#fbbf24"/>
+</svg>

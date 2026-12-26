@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NeuroTrace">
+  <defs>
+    <clipPath id="rounded"><rect width="512" height="512" rx="112"/></clipPath>
+  </defs>
+  <g clip-path="url(#rounded)">
+    <rect width="512" height="512" fill="#0f766e"/>
+    <path d="M76 130 C 190 132, 230 360, 345 378 S 415 383 436 383" fill="none" stroke="#5eead4" stroke-width="30" stroke-linecap="round"/>
+    <circle cx="335" cy="370" r="31" fill="#fbbf24"/>
+  </g>
+</svg>
