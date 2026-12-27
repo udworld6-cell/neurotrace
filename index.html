@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NeuroTrace — know how you remember, revise smarter</title>
+  <meta name="description" content="NeuroTrace is a free, offline browser app. It measures working memory, attention interference and forgetting, then uses a small on-device ML model to build your 7-day spaced revision plan.">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="NeuroTrace">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/views.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/home" aria-label="NeuroTrace home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="#0f766e"/>
+          <path d="M5 9 C 12 9, 12 22, 19 22 S 25 14, 28 15" fill="none" stroke="#5eead4" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="19" cy="22" r="2.4" fill="#fbbf24"/>
+        </svg>
+        <span>NeuroTrace</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#/assess" data-nav="assess">Tests</a>
+        <a href="#/plan" data-nav="plan">My plan</a>
+        <a href="#/why" data-nav="why">Why this works</a>
+        <a href="#/model" data-nav="model">The model</a>
+      </nav>
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-pressed="false" title="Show short Hinglish hints">Hinglish: off</button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <!-- ============================ HOME ============================ -->
+    <section id="view-home" class="view" hidden>
+      <div class="hero">
+        <p class="eyebrow">Free · Offline · No account · Your data stays on this device</p>
+        <h1>Know how your memory works. Then revise on the right days.</h1>
+        <p class="lead">
+          NeuroTrace runs three classic psychology tests in about four minutes: a
+          memory-span test, a Stroop colour test and a word-recall test. A small
+          machine-learning model reads your results and builds a 7-day spaced
+          revision plan for you.
+        </p>
+        <p class="hint">
+          <span class="en">Tip: use a phone or laptop in a quiet place. Do the colour test with your eyes on the screen, not on your hands.</span>
+          <span class="hi">Shant jagah par phone ya laptop use karein. Colour test mein aankhein screen par rakhein, haathon par nahi.</span>
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary big" href="#/assess" id="home-start">Start the 4-minute check</a>
+          <button class="btn ghost big" id="home-plan" type="button" hidden>Open my plan</button>
+        </div>
+        <p id="home-status" class="muted small"></p>
+      </div>
+
+      <div class="grid three">
+        <article class="card">
+          <div class="icon-dot teal">1</div>
+          <h3>Three short tests</h3>
+          <p>Sequence recall for working-memory span. Stroop for attention and interference. Word recall for forgetting, compared with the Ebbinghaus curve.</p>
+        </article>
+        <article class="card">
+          <div class="icon-dot amber">2</div>
+          <h3>A real model, on your device</h3>
+          <p>A scikit-learn model trained in Python, exported to JSON and run in plain JavaScript. You get a learner profile with a confidence score.</p>
+        </article>
+        <article class="card">
+          <div class="icon-dot indigo">3</div>
+          <h3>A 7-day revision plan</h3>
+          <p>Spaced sessions tell you what to learn and what to review each day. Tick tasks as you go and watch your progress chart fill up.</p>
+        </article>
+      </div>
+
+      <section class="card note-card">
+        <h3>Please read this first</h3>
+        <p>
+          NeuroTrace is a study aid and a hackathon project. It is <strong>not a medical test,
+          not a diagnosis and not a measure of intelligence</strong>. Results change with sleep,
+          mood, device speed and distractions. The model is trained on synthetic data (see
+          <a href="#/model">The model</a>).
+        </p>
+      </section>
+
+      <section class="how">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><strong>Test 1 · Sequence recall.</strong> Digits flash one by one. You type them back. The length grows until you miss twice. Your span is typically around 4 to 7 items.</li>
+          <li><strong>Test 2 · Stroop task.</strong> A colour word appears in a different ink colour. Tap the ink colour, not the word. We time every answer.</li>
+          <li><strong>Test 3 · Word recall.</strong> Study 10 words for 15 seconds. Recall them, do a short maths distraction, then recall them again.</li>
+          <li><strong>Model + plan.</strong> Seven numbers go into the model. It predicts your learner profile and a daily forgetting rate, and the plan picks review gaps from that.</li>
+        </ol>
+      </section>
+    </section>
+
+    <!-- ============================ ASSESS ============================ -->
+    <section id="view-assess" class="view" hidden>
+      <div id="assess-body"></div>
+    </section>
+
+    <!-- ============================ RESULT ============================ -->
+    <section id="view-result" class="view" hidden>
+      <div id="result-body"></div>
+    </section>
+
+    <!-- ============================ PLAN ============================ -->
+    <section id="view-plan" class="view" hidden>
+      <div id="plan-body"></div>
+    </section>
+
+    <!-- ============================ WHY ============================ -->
+    <section id="view-why" class="view" hidden></section>
+
+    <!-- ============================ MODEL ============================ -->
+    <section id="view-model" class="view" hidden>
+      <div id="model-body"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>NeuroTrace · built by Udipta Patgiri for the NeuroAI Hackathon · MIT licence</p>
+    <p class="small">A study aid, not a medical or psychological diagnosis. Data stays in this browser.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
