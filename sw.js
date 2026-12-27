@@ -1,12 +1,13 @@
 // NeuroTrace service worker: cache the whole app shell so it works offline.
 // Bump CACHE_VERSION when any cached file changes.
 
-const CACHE_VERSION = 'neurotrace-v1';
+const CACHE_VERSION = 'neurotrace-v2';
 const APP_SHELL = [
   './',
   './index.html',
-  './css/styles.css',
-  './js/app.js',
+  './css/base.css',
+  './css/views.css',
+  './js/main.js',
   './js/ui.js',
   './js/state.js',
   './js/runtime.js',
@@ -15,6 +16,7 @@ const APP_SHELL = [
   './js/result.js',
   './js/planview.js',
   './js/modelview.js',
+  './js/why-content.js',
   './js/model.js',
   './js/scoring.js',
   './js/plan.js',
